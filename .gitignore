@@ -15,6 +15,7 @@ Thumbs.db
 .env.local
 
 audio/*.mp3
+!audio/demo/*.mp3
 
 *.log
 npm-debug.log*

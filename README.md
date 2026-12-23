@@ -1,5 +1,7 @@
 # surya music player
 
+**Live demo:** https://surya0901.github.io/surya-player/
+
 A pixel-art desktop music player built with Electron, Vite, and React.
 
 ## Features
@@ -13,6 +15,7 @@ A pixel-art desktop music player built with Electron, Vite, and React.
 - Apple Music integration — browse your library playlists via MusicKit JS
 - YouTube playlists — paste any public playlist URL (no sign-in) or sign in with Google to browse your own
 - Local MP3 playback
+- Runs in a browser too, with three demo songs written for it. Drop your own mp3s on the page and they play from your tab, nothing is uploaded
 - Custom frameless window with drag and resize
 - Dynamic dock/taskbar icon that matches the active theme
 

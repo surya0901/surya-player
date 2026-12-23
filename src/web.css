@@ -1,0 +1,66 @@
+.desk {
+  --wall: #f1c4c0;
+  --dot: #e9b1ae;
+  --ink: #78364f;
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  background: radial-gradient(circle at 6px 6px, var(--dot) 2px, transparent 2.5px) 0 0 / 24px 24px var(--wall);
+  color: var(--ink);
+  transition: background-color 0.4s;
+}
+.desk.blue {
+  --wall: #b9c8ee;
+  --dot: #a7b8e4;
+  --ink: #063940;
+}
+.desk .window {
+  height: min(86vh, 146vw);
+  max-width: 94vw;
+  border: 0;
+  background: none;
+  color-scheme: dark;
+  filter: drop-shadow(0 18px 0 rgb(0 0 0 / 0.1));
+  transition: height 0.35s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+.desk .window.big {
+  height: min(94vh, 152vw);
+}
+.desk .window.small {
+  height: min(46vh, 80vw);
+}
+.desk.over .window {
+  transform: rotate(-1.5deg) scale(1.02);
+}
+.desk footer {
+  display: flex;
+  gap: 28px;
+  padding: 0 0 16px;
+  font-size: 20px;
+}
+.desk footer a,
+.desk footer label,
+.desk .open {
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.desk footer input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+.desk footer label:focus-within,
+.desk footer a:focus-visible,
+.desk .open:focus-visible {
+  outline: 2px solid;
+  outline-offset: 4px;
+}

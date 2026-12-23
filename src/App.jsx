@@ -719,7 +719,7 @@ export default function App() {
                 { value: 'spotify', label: 'spotify' },
                 { value: 'apple', label: 'apple' },
                 { value: 'youtube', label: 'youtube' },
-              ]}
+              ].filter((o) => o.value === 'local' || !window.cupid?.web)}
               onChange={(next) => {
                 setMusicService(next);
                 try { localStorage.setItem('cupid-player-music-service', next); } catch { /* ignore */ }
