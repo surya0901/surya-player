@@ -1,10 +1,12 @@
 [
-  { "title": "ilaya nila", "artist": "ilaiyaraaja, spb", "album": "Payanangal Mudivathillai", "find": "ilaya nila payanangal mudivathillai", "art": "covers/ilaya-nila.png" },
+  { "title": "aasa kooda", "artist": "sai abhyankkar, sai smriti", "album": "Think Indie", "find": "aasa kooda sai abhyankkar", "art": "covers/aasa-kooda.png" },
   { "title": "samajavaragamana", "artist": "thaman s, sid sriram", "album": "Ala Vaikunthapurramuloo", "find": "samajavaragamana ala vaikunthapurramuloo", "art": "covers/samajavaragamana.png" },
-  { "title": "vaseegara", "artist": "harris jayaraj, bombay jayashri", "album": "Minnale", "find": "vaseegara minnale", "art": "covers/vaseegara.png" },
+  { "title": "ilaya nila", "artist": "ilaiyaraaja, spb", "album": "Payanangal Mudivathillai", "find": "ilaya nila payanangal mudivathillai", "art": "covers/ilaya-nila.png" },
   { "title": "vintunnava", "artist": "a.r. rahman, shreya ghoshal", "album": "Ye Maaya Chesave", "find": "vintunnava ye maaya chesave", "art": "covers/vintunnava.png" },
+  { "title": "katchi sera", "artist": "sai abhyankkar", "album": "Think Indie", "find": "katchi sera sai abhyankkar", "art": "covers/katchi-sera.png" },
   { "title": "nee kannu neeli samudram", "artist": "devi sri prasad, javed ali", "album": "Uppena", "find": "nee kannu neeli samudram uppena", "art": "covers/nee-kannu-neeli-samudram.png" },
   { "title": "munbe vaa", "artist": "a.r. rahman, shreya ghoshal", "album": "Sillunu Oru Kaadhal", "find": "munbe vaa sillunu oru kaadhal", "art": "covers/munbe-vaa.png" },
-  { "title": "new york nagaram", "artist": "a.r. rahman", "album": "Sillunu Oru Kaadhal", "find": "new york nagaram sillunu oru kaadhal", "art": "covers/new-york-nagaram.png" },
-  { "title": "yemito", "artist": "radhan, haricharan", "album": "Andala Rakshasi", "find": "yemito andala rakshasi", "art": "covers/yemito.png" }
+  { "title": "yemito", "artist": "radhan, haricharan", "album": "Andala Rakshasi", "find": "yemito andala rakshasi", "art": "covers/yemito.png" },
+  { "title": "vaseegara", "artist": "harris jayaraj, bombay jayashri", "album": "Minnale", "find": "vaseegara minnale", "art": "covers/vaseegara.png" },
+  { "title": "new york nagaram", "artist": "a.r. rahman", "album": "Sillunu Oru Kaadhal", "find": "new york nagaram sillunu oru kaadhal", "art": "covers/new-york-nagaram.png" }
 ]

@@ -14,7 +14,7 @@
 .desk.blue {
   --wall: #b9c8ee;
   --dot: #a7b8e4;
-  --ink: #063940;
+  --ink: #1c2a5e;
 }
 .desk .window {
   height: min(86vh, 146vw);

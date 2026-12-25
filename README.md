@@ -15,7 +15,7 @@ A pixel-art desktop music player built with Electron, Vite, and React.
 - Apple Music integration — browse your library playlists via MusicKit JS
 - YouTube playlists — paste any public playlist URL (no sign-in) or sign in with Google to browse your own
 - Local MP3 playback
-- Opens with eight Tamil and Telugu songs, from Ilaya Nila to Yemito. They play as the official 30 second clips from Apple's song search, with a link to the whole song, so there is no music in this repository
+- Opens with ten Tamil and Telugu songs, from Ilaya Nila to Aasa Kooda. They play as the official 30 second clips from Apple's song search, with a link to the whole song, so there is no music in this repository
 - Runs in a browser too. It starts in the blue room and fades to the pink one with the next record. Drop your own mp3s on the page and they play from your tab, nothing is uploaded
 - Custom frameless window with drag and resize
 - Dynamic dock/taskbar icon that matches the active theme
