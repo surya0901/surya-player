@@ -79,6 +79,19 @@
 /* Window control click targets — positioned over the button icons */
 /* Positions relative to 306-wide visible frame: (canvasX - 110) / 306 */
 /* Y relative to 497-tall visible frame: (canvasY - 23) / 497 */
+.btn,
+.btn-volume-icon {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.btn:focus-visible,
+.btn-volume-icon:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .btn {
   position: absolute;
   width: calc(20 / 306 * 100vw);

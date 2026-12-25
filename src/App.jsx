@@ -627,9 +627,9 @@ export default function App() {
       />
 
       {/* Playback control click targets */}
-      <div className="btn btn-prev" onClick={prev} />
-      <div className="btn btn-play" onClick={togglePlay} />
-      <div className="btn btn-next" onClick={next} />
+      <button type="button" aria-label="back" className="btn btn-prev" onClick={prev} />
+      <button type="button" aria-label={isPlaying ? 'pause' : 'play'} className="btn btn-play" onClick={togglePlay} />
+      <button type="button" aria-label="next" className="btn btn-next" onClick={next} />
 
       {/* Volume bar layers — shown on hover or drag */}
       {(volumeHovered || volumeDragging) && (
@@ -652,7 +652,9 @@ export default function App() {
         className={`volume-hover-zone ${(volumeHovered || volumeDragging) ? 'expanded' : ''}`}
         onMouseLeave={() => { if (!volumeDragging) setVolumeHovered(false); }}
       >
-        <div
+        <button
+          type="button"
+          aria-label={muted ? 'sound on' : 'sound off'}
           className="btn-volume-icon"
           onClick={toggleMute}
           onMouseEnter={() => setVolumeHovered(true)}
@@ -673,15 +675,15 @@ export default function App() {
       </div>
 
       {/* Shuffle/repeat click target */}
-      <div className="btn btn-playmode" onClick={cyclePlayMode} title={playMode} />
+      <button type="button" aria-label={`order: ${playMode}`} className="btn btn-playmode" onClick={cyclePlayMode} title={playMode} />
 
       {/* Window control click targets */}
-      <div className="btn btn-minimize" onClick={() => window.cupid?.minimize()} />
-      <div className="btn btn-window" onClick={() => window.cupid?.maximize()} />
-      <div className="btn btn-exit" onClick={() => window.cupid?.close()} />
+      <button type="button" aria-label="small" className="btn btn-minimize" onClick={() => window.cupid?.minimize()} />
+      <button type="button" aria-label="big" className="btn btn-window" onClick={() => window.cupid?.maximize()} />
+      <button type="button" aria-label="close" className="btn btn-exit" onClick={() => window.cupid?.close()} />
 
       {/* Settings button */}
-      <div className="btn btn-settings" onClick={() => setShowSettings((v) => !v)} />
+      <button type="button" aria-label="settings" className="btn btn-settings" onClick={() => setShowSettings((v) => !v)} />
 
       {/* Debug overlays — toggle with showDebug state */}
       {showDebug && (
