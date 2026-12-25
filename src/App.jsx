@@ -355,11 +355,13 @@ export default function App() {
     }
   }, []);
 
-  const { theme, toggleTheme, assets } = useTheme();
+  const { theme, toggleTheme, fadeTheme, assets } = useTheme();
+  // On the web the room changes colour with the record, until somebody picks one.
+  const roomFollows = useRef(Boolean(window.cupid?.web));
 
   const [recordFrame, setRecordFrame] = useState(0);
   const [needleFrame, setNeedleFrame] = useState(0);
-  const [isPink, setIsPink] = useState(theme === 'pink');
+  const [isPink, setIsPink] = useState(window.cupid?.web ? theme !== 'pink' : theme === 'pink');
   const [swapping, setSwapping] = useState(false);
   const [needleLifted, setNeedleLifted] = useState(false);
   const [starHovered, setStarHovered] = useState(false);
@@ -450,6 +452,7 @@ export default function App() {
       setIsPink((p) => !p);
       setRecordFrame(0);
       setSwapping(false);
+      if (roomFollows.current) fadeTheme();
     }, 1000);
 
     // Needle lower after swap is done, reset to frame 1
@@ -700,13 +703,13 @@ export default function App() {
             <div className="settings-theme-row">
               <button
                 className={`settings-theme-btn ${theme === 'pink' ? 'active' : ''}`}
-                onClick={() => { if (theme !== 'pink') toggleTheme(); }}
+                onClick={() => { roomFollows.current = false; if (theme !== 'pink') toggleTheme(); }}
               >
                 pink
               </button>
               <button
                 className={`settings-theme-btn ${theme === 'blue' ? 'active' : ''}`}
-                onClick={() => { if (theme !== 'blue') toggleTheme(); }}
+                onClick={() => { roomFollows.current = false; if (theme !== 'blue') toggleTheme(); }}
               >
                 blue
               </button>

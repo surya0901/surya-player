@@ -506,7 +506,7 @@
 
 .marquee-scroll {
   display: inline-block;
-  animation: marquee 8s linear infinite;
+  animation: marquee 11s linear infinite;
 }
 
 .marquee-gap {
@@ -514,7 +514,8 @@
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0); }
+  /* it waits a moment, so the title can be read before it moves */
+  0%, 32% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 

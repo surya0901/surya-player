@@ -36,7 +36,9 @@
 }
 .desk footer {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
   padding: 0 0 16px;
   font-size: 20px;
 }
@@ -63,4 +65,10 @@
 .desk .open:focus-visible {
   outline: 2px solid;
   outline-offset: 4px;
+}
+
+/* From the blue room to the pink one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
 }

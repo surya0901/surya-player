@@ -1,4 +1,5 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
+import { flushSync } from 'react-dom';
 
 // ── Pink theme assets ────────────────────────────────────
 import pinkFrame from '../assets/pink/frame.png';
@@ -159,12 +160,23 @@ export default function useTheme() {
       } catch {
         // ignore
       }
-      window.cupid?.setTheme(next);
+      window.cupid?.setTheme?.(next);
       return next;
     });
   }, []);
 
+  /** The same, with the old room fading into the new one. */
+  const fadeTheme = useCallback(() => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) toggleTheme();
+    else document.startViewTransition(() => flushSync(toggleTheme));
+  }, [toggleTheme]);
+
+  // Both rooms are loaded at once, or the first change would show an empty one.
+  useEffect(() => {
+    for (const src of Object.values(THEME_ASSETS).flatMap((t) => Object.values(t).flat())) new Image().src = src;
+  }, []);
+
   const assets = useMemo(() => THEME_ASSETS[theme], [theme]);
 
-  return { theme, toggleTheme, assets };
+  return { theme, toggleTheme, fadeTheme, assets };
 }

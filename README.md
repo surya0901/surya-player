@@ -15,7 +15,8 @@ A pixel-art desktop music player built with Electron, Vite, and React.
 - Apple Music integration — browse your library playlists via MusicKit JS
 - YouTube playlists — paste any public playlist URL (no sign-in) or sign in with Google to browse your own
 - Local MP3 playback
-- Runs in a browser too, with three demo songs written for it. Drop your own mp3s on the page and they play from your tab, nothing is uploaded
+- Opens with eight Tamil and Telugu songs, from Ilaya Nila to Yemito. They play as the official 30 second clips from Apple's song search, with a link to the whole song, so there is no music in this repository
+- Runs in a browser too. It starts in the blue room and fades to the pink one with the next record. Drop your own mp3s on the page and they play from your tab, nothing is uploaded
 - Custom frameless window with drag and resize
 - Dynamic dock/taskbar icon that matches the active theme
 
@@ -91,8 +92,9 @@ On first launch, the installed app seeds this folder with the bundled defaults. 
    ]
    ```
 
-   - `file` and `title` are required.
-   - `artist`, `album`, and `art` are optional. `art` is a URL to a cover image.
+   - `title` is required, and so is either `file` or `find`.
+   - `find` is for a song you do not have: the words to look it up by, such as `"munbe vaa sillunu oru kaadhal"`. It plays a 30 second clip ([src/previews.js](src/previews.js)). `album` helps it pick the version from the right film.
+   - `artist`, `album`, and `art` are optional. `art` is a URL to a cover image. The covers in `audio/covers/` are pixel drawings made for this player.
    - The `file` value must match the mp3 filename exactly (spaces and case included).
 
 3. In the app, hit the settings icon and the local tab is selected by default. Reload the app to pick up new edits — `playlist.json` is read on launch.

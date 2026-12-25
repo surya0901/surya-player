@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { findPreview } from './previews.js';
 
 /**
  * Local audio player hook (HTML5 Audio).
@@ -39,12 +40,25 @@ export default function useAudioPlayer(tracks, playMode = 'normal', getAudioPath
   // Load track when index or tracks change
   useEffect(() => {
     const t = tracks[trackIndex];
-    if (!t || !t.file) return;
+    if (!t || !(t.file || t.find)) return;
 
     let cancelled = false;
     (async () => {
       let src;
-      if (getAudioPath) {
+      if (!t.file) {
+        const clip = await findPreview(t);
+        if (cancelled) return;
+        src = clip?.url;
+        window.cupid?.playing?.({ title: t.title, page: clip?.page });
+        if (!src) {
+          audio.removeAttribute('src');
+          setIsPlaying(false);
+          return;
+        }
+        // The next one is looked up now, so that it starts without a wait.
+        const after = tracks[(trackIndex + 1) % tracks.length];
+        if (after?.find && !after.file) findPreview(after);
+      } else if (getAudioPath) {
         src = await getAudioPath(t.file);
       } else {
         // Browser/preview fallback — Vite serves audio/ as publicDir
